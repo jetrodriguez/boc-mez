@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trade Compliance Process | BOC Mactan Economic Zone</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-compliance">
+
+<div class="navbar">
+  <div class="navbar-inner">
+    <a class="brand" href="index.html">
+      <img class="badge" src="assets/seal-badge.png" alt="Bureau of Customs Seal">
+      <div style="font-family: 'Merriweather', Georgia, serif;">
+        Bureau of Customs
+        <small>Mactan Economic Zone</small>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="our_commitment.html">Our Commitment</a>
+      <a href="trade_compliance_process.html" class="active">Trade Compliance</a>
+    </nav>
+  </div>
+</div>
+
+<div class="hero">
+  <span class="tag">Operations · Trade Compliance</span>
+  <h1>Zone Trade Compliance Process</h1>
+  <p>The Trade Compliance process ensures all import and export transactions are conducted in accordance with applicable customs laws, regulations, and international trade agreements. It establishes the procedures and controls necessary to verify compliance with regulatory requirements, facilitate lawful cross-border trade, and mitigate the risk of customs violations, penalties, and shipment delays.</p>
+</div>
+
+<div class="section">
+  <div class="section-head">
+    <h2>List of Documents</h2>
+  </div>
+
+  <div class="doc-grid">
+    <div class="doc-card">
+      <div class="doc-num">01</div>
+      <h3>8105 (FARM-in)</h3>
+      <div class="doc-actions">
+        <a class="doc-btn secondary" href="process_flow_farm_in.html">Requirements &amp; flow</a>
+        <a class="doc-btn primary" href="https://forms.gle/STEFSYkc6cAVmEV87" target="_blank" rel="noopener">Open Form ↗</a>
+      </div>
+    </div>
+
+    <div class="doc-card">
+      <div class="doc-num">02</div>
+      <h3>8106 (FARM-out)</h3>
+      <div class="doc-actions">
+        <a class="doc-btn secondary" href="process_flow_farm_out.html">Requirements &amp; flow</a>
+        <a class="doc-btn primary" href="https://forms.gle/BbJdzvaXdYc2RtUCA" target="_blank" rel="noopener">Open Form ↗</a>
+      </div>
+    </div>
+
+    <div class="doc-card">
+      <div class="doc-num">03</div>
+      <h3>Export Declaration</h3>
+      <div class="doc-actions">
+        <a class="doc-btn secondary" href="process_flow_export_declaration.html">Requirements &amp; flow</a>
+        <a class="doc-btn primary" href="https://forms.gle/8f1Gc5mjDtet8RCL6" target="_blank" rel="noopener">Open Form ↗</a>
+      </div>
+    </div>
+
+    <div class="doc-card">
+      <div class="doc-num">04</div>
+      <h3>Certificate of Origin</h3>
+      <div class="doc-actions">
+        <a class="doc-btn secondary" href="process_flow_certificate_of_origin.html">Requirements &amp; flow</a>
+        <a class="doc-btn primary" href="https://forms.gle/6iCX6vVJt6kBN2x88" target="_blank" rel="noopener">Open Form ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-head">
+    <h2>Photos &amp; Documentation</h2>
+  </div>
+  <div class="doc-grid">
+    <div class="photo-upload-wrap">
+      <div class="upload-box" id="uploadBox">
+        <input type="file" id="photoInput" accept="image/*" multiple hidden>
+        <button type="button" class="add-photo-btn" id="addPhotoBtn">+ Add Photo</button>
+        <p class="upload-hint">JPG, PNG or GIF — 1MB max size per file</p>
+        <p class="upload-error" id="uploadError">File exceeds 1MB limit — please choose a smaller photo.</p>
+        <div class="photo-grid" id="photoGrid"></div>
+      </div>
+      <button type="button" class="submit-btn" id="submitBtn">Submit</button>
+      <p class="submit-status" id="submitStatus"></p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <h4>Bureau of Customs</h4>
+      <p>Mactan Economic Zone, Lapu-Lapu City, Cebu, Philippines</p>
+    </div>
+    <div>
+      <h4>Core values</h4>
+      <p>Integrity &middot; Accountability &middot; Modernization</p>
+    </div>
+  </div>
+  <div class="footer-bottom">&copy; 2026 Bureau of Customs — Mactan Economic Zone</div>
+</footer>
+
+<script>
+  const MAX_SIZE = 1 * 1024 * 1024; // 1MB
+  const RECIPIENT_EMAIL = 'boc-mez@gmail.com';
+  const addBtn = document.getElementById('addPhotoBtn');
+  const photoInput = document.getElementById('photoInput');
+  const photoGrid = document.getElementById('photoGrid');
+  const uploadError = document.getElementById('uploadError');
+  const submitBtn = document.getElementById('submitBtn');
+  const submitStatus = document.getElementById('submitStatus');
+
+  let selectedFiles = [];
+
+  addBtn.addEventListener('click', () => photoInput.click());
+
+  photoInput.addEventListener('change', (e) => {
+    uploadError.style.display = 'none';
+    const files = Array.from(e.target.files);
+
+    files.forEach(file => {
+      if (file.size > MAX_SIZE) {
+        uploadError.style.display = 'block';
+        return;
+      }
+
+      selectedFiles.push(file);
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const thumb = document.createElement('div');
+        thumb.className = 'photo-thumb';
+
+        const img = document.createElement('img');
+        img.src = ev.target.result;
+
+        const removeBtn = document.createElement('button');
+        removeBtn.className = 'remove-btn';
+        removeBtn.type = 'button';
+        removeBtn.innerHTML = '&times;';
+        removeBtn.addEventListener('click', () => {
+          const idx = selectedFiles.indexOf(file);
+          if (idx > -1) selectedFiles.splice(idx, 1);
+          thumb.remove();
+        });
+
+        thumb.appendChild(img);
+        thumb.appendChild(removeBtn);
+        photoGrid.appendChild(thumb);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    photoInput.value = '';
+  });
+
+  submitBtn.addEventListener('click', async () => {
+    submitStatus.className = 'submit-status';
+    if (selectedFiles.length === 0) {
+      submitStatus.textContent = 'Please add at least one photo before submitting.';
+      submitStatus.classList.add('error');
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitStatus.textContent = 'Submitting…';
+    submitStatus.classList.add('pending');
+
+    try {
+      const formData = new FormData();
+      formData.append('_subject', 'New Trade Compliance photo submission');
+      formData.append('_captcha', 'false');
+      selectedFiles.forEach((file, i) => {
+        formData.append(`photo_${i + 1}`, file, file.name);
+      });
+
+      const response = await fetch(`https://formsubmit.co/ajax/${RECIPIENT_EMAIL}`, {
+        method: 'POST',
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (!response.ok) throw new Error('Request failed');
+
+      submitStatus.textContent = `Submitted to ${RECIPIENT_EMAIL}.`;
+      submitStatus.className = 'submit-status success';
+      selectedFiles = [];
+      photoGrid.innerHTML = '';
+    } catch (err) {
+      submitStatus.textContent = 'Submission failed — please try again.';
+      submitStatus.className = 'submit-status error';
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+</script>
+
+</body>
+</html>
